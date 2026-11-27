@@ -11,6 +11,7 @@ function getRemaining() {
     days: Math.floor(difference / 86400000),
     hours: Math.floor((difference / 3600000) % 24),
     minutes: Math.floor((difference / 60000) % 60),
+    seconds: Math.floor((difference / 1000) % 60),
   };
 }
 
@@ -37,6 +38,7 @@ export default function BirthdayPage() {
           <div><strong>{remaining.days}</strong><span>days</span></div>
           <div><strong>{remaining.hours}</strong><span>hours</span></div>
           <div><strong>{remaining.minutes}</strong><span>minutes</span></div>
+          <div><strong>{remaining.seconds}</strong><span>seconds</span></div>
         </div>
       </section>
     );
