@@ -22,7 +22,7 @@ Place photos in:
 - `public/images/gallery/`
 - `public/images/backgrounds/`
 
-The five supplied photos are used in both the scrapbook and birthday gallery. Update their image paths and captions in `src/data/website-content.ts`. Missing files display graceful visual fallbacks.
+The five supplied photos are used in both the scrapbook and birthday gallery. Update image paths and captions in `src/data/website-content.ts`. Missing files display graceful visual fallbacks.
 
 ## Run
 
