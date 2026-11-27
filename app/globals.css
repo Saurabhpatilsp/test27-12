@@ -131,7 +131,7 @@ h1, h2 { font-family: Georgia, "Times New Roman", serif; }
 .days-grid { display:grid;grid-template-columns:repeat(6,1fr);gap:8px; }
 .day-card { min-height:112px;border:1px solid rgba(100,44,66,.1);border-radius:5px;background:rgba(255,255,255,.55);color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;overflow:hidden }
 .day-card.locked { opacity:.48;cursor:not-allowed}.day-card.unlocked { background:linear-gradient(145deg,rgba(243,197,206,.45),rgba(255,255,255,.7));color:var(--burgundy)}
-.day-card.open { grid-column:span 2}.day-number{font-family:Georgia,serif;font-size:24px}.day-type{font-size:9px;text-transform:uppercase;letter-spacing:.12em}.day-message{font-family:Georgia,serif;font-size:12px;line-height:1.35;padding:0 10px;overflow:hidden}
+.day-card.open { grid-column:span 2}.day-number{font-family:Georgia,serif;font-size:24px}.day-type{font-size:9px;text-transform:uppercase;letter-spacing:.12em}.day-message{font-family:Georgia,serif;font-size:12px;line-height:1.35;padding:0 10px;overflow:hidden}.day-detail-type{display:block;margin-top:3px;color:var(--rose);font-family:Arial,sans-serif;font-size:9px;text-transform:uppercase;letter-spacing:.1em}
 
 .promise-list { max-width:760px;margin:auto;border-top:1px solid rgba(100,44,66,.1)}
 .promise-card { width:100%;min-height:78px;border:0;border-bottom:1px solid rgba(100,44,66,.1);background:transparent;color:var(--brown);display:grid;grid-template-columns:44px 1fr;align-items:center;text-align:left;padding:14px 8px;cursor:pointer }

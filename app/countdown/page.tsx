@@ -16,6 +16,13 @@ function getRemaining() {
   };
 }
 
+function formatUnlockDate(value: string) {
+  const date = new Date(value);
+  const day = date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  const time = date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  return `${day} at ${time}`;
+}
+
 export default function CountdownPage() {
   const [remaining, setRemaining] = useState(getRemaining);
   const [openDay, setOpenDay] = useState<number | null>(null);
@@ -44,26 +51,34 @@ export default function CountdownPage() {
         {websiteContent.countdown.map((item) => {
           const unlocked = now >= new Date(item.unlockDate).getTime();
           const isOpen = openDay === item.day;
+          const unlockLabel = formatUnlockDate(item.unlockDate);
           return (
             <motion.button
               type="button"
               key={item.day}
               className={`day-card ${unlocked ? "unlocked" : "locked"} ${isOpen ? "open" : ""}`}
-              onClick={() => unlocked && setOpenDay(isOpen ? null : item.day)}
-              disabled={!unlocked}
-              whileTap={unlocked ? { scale: 0.96 } : undefined}
+              onClick={() => setOpenDay(isOpen ? null : item.day)}
+              whileTap={{ scale: 0.96 }}
+              aria-label={unlocked
+                ? `Open day ${item.day}, ${item.type}`
+                : `Preview day ${item.day}, unlocks ${unlockLabel}, contains a ${item.type.toLowerCase()} surprise`}
               aria-expanded={isOpen}
             >
               <span className="day-number">{item.day}</span>
               {unlocked ? <Sparkles size={16} /> : <LockKeyhole size={14} />}
-              <span className="day-type">{unlocked ? item.type : "Locked"}</span>
               <AnimatePresence>
                 {isOpen && (
                   <motion.span className="day-message" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}>
-                    {item.message}
+                    {unlocked ? item.message : (
+                      <>
+                        <span>Opens {unlockLabel}</span>
+                        <span className="day-detail-type">{item.type} surprise</span>
+                      </>
+                    )}
                   </motion.span>
                 )}
               </AnimatePresence>
+              <span className="day-type">{unlocked ? item.type : isOpen ? "Preview" : "Locked"}</span>
             </motion.button>
           );
         })}
